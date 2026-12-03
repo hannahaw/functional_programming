@@ -1,6 +1,6 @@
 package runner
 
-import runner.bots.{CyberBot, RandomBot, ReflexBot, GreedyBot, StrategicBot, MajorityBot}
+import runner.bots.{CyberBot, ReflexBot, GreedyBot, StrategicBot, MajorityBot}
 import java.io.File
 
 object Main:
@@ -20,12 +20,14 @@ object Main:
     val outFileOpt = params.get("out")
 
     val bot: CyberBot = params.get("bot").map(_.toLowerCase) match
-      case Some("greedy")    => new GreedyBot(seed + 101L)
-      case Some("reflex")    => new ReflexBot(seed + 202L)
-      case Some("strategic") => new StrategicBot(seed + 303L)
-      case Some("random")    => new RandomBot(seed)
-      case Some("majority") | Some("ensemble") => new MajorityBot(seed)
-      case _                 => new MajorityBot(seed)
+      case Some("greedy")    => new GreedyBot
+      case Some("reflex")    => new ReflexBot
+      case Some("strategic") => new StrategicBot
+      case Some("majority") | Some("ensemble") => new MajorityBot
+      case None              => new MajorityBot
+      case Some(other) =>
+        println(s"[!] Невідомий бот: $other. Доступні: reflex, greedy, strategic, majority. Запускаю majority.")
+        new MajorityBot
 
     val accel = params.contains("accel") || params.get("accel").contains("true")
     val stopBudgetUs = params.get("stop-us").flatMap(_.toLongOption)

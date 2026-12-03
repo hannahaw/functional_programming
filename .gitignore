@@ -1,5 +1,7 @@
 # Custom IDE & Agents
 .agents/
+.claude/
+CLAUDE.md
 .idea/
 .bsp/
 .metals/
@@ -16,7 +18,7 @@ project/project/
 
 # Temporary files
 tmp/
-<<<<<<< Updated upstream
+docs/transcripts/
 
 # Python virtual environment
 .venv/
@@ -24,6 +26,3 @@ tmp/
 # n04 bulk CSV (генеруються скриптом у n04_state_event_logs/scripts/)
 n04_state_event_logs/generated/*
 !n04_state_event_logs/generated/.gitkeep
-=======
-docs/transcripts/
->>>>>>> Stashed changes

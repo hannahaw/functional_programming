@@ -1,22 +1,17 @@
 package runner.bots
 
 import runner.*
-import scala.util.Random
 
-/**
- * Жадібний бот-збирач монет (поки що на випадковій моделі моторики).
- * Студенти замінюють цю реалізацію на пошук найближчої монети в Лекції 3.
- */
-class GreedyBot(seed: Long = 101L) extends CyberBot:
-  private val rng = new Random(seed)
+// серед безпечних дій на upcoming.head бере ту, де більше монет
+class GreedyBot extends CyberBot:
 
   override def name: String = "GreedyBot"
 
   override def decide(observation: Observation): Action =
-    val hero = observation.hero
-    val safeLateral = hero.lane match
-      case Lane.Left   => List(Action.KeepRunning, Action.Jump, Action.Duck, Action.MoveRight)
-      case Lane.Right  => List(Action.KeepRunning, Action.Jump, Action.Duck, Action.MoveLeft)
-      case Lane.Center => List(Action.KeepRunning, Action.Jump, Action.Duck, Action.MoveLeft, Action.MoveRight)
-
-    safeLateral(rng.nextInt(safeLateral.length))
+    observation.upcoming match
+      case Nil => Action.KeepRunning
+      case head :: _ =>
+        val lane = observation.hero.lane
+        val safe = Physics.safeActions(head, lane)
+        if safe.isEmpty then Action.KeepRunning
+        else safe.maxBy(action => Physics.actionCoins(head, lane, action)) // при рівності перша
